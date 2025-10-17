@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chiroyli Kalkulyator</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220; /* card background */
+      --accent-start:#7c3aed; /* purple */
+      --accent-end:#06b6d4; /* teal */
+      --glass: rgba(255,255,255,0.06);
+      --muted: rgba(255,255,255,0.6);
+      --success: #10b981;
+      --danger:#ef4444;
+      --btn-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent 6%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(6,182,212,0.08), transparent 6%),
+                  var(--bg);
+      color:#e6eef8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .container{
+      width:min(460px,96vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.03);
+      padding:20px;
+      position:relative;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    header.calc-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-bottom:12px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px
+    }
+    .logo{
+      width:48px;height:48px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+      display:grid;place-items:center;font-weight:700;font-size:18px;color:white;box-shadow:var(--btn-shadow);
+    }
+    .title{font-size:16px;font-weight:600}
+    .subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+
+    .theme-toggle{
+      display:flex;align-items:center;gap:8px;
+    }
+
+    .display{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px; padding:18px; margin-bottom:16px; min-height:84px;position:relative;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.5);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .history{
+      position:absolute;left:18px;top:12px;font-size:13px;color:rgba(230,238,248,0.6)
+    }
+    .current{
+      position:absolute;right:18px;bottom:12px;font-size:26px;font-weight:600;letter-spacing:0.6px;
+      max-width:70%;text-align:right;word-break:break-all
+    }
+
+    .pad{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+    }
+    button.key{
+      height:64px;border-radius:12px;border:0;outline:0;font-size:18px;font-weight:600;cursor:pointer;
+      box-shadow:var(--btn-shadow);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.008));
+      color:var(--muted);transition:transform .08s ease, box-shadow .2s ease;
+    }
+    button.key:active{transform:translateY(2px)}
+    button.key.operator{background:linear-gradient(180deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06));color:white}
+    button.key.equal{background:linear-gradient(90deg,var(--accent-start),var(--accent-end));color:white;font-size:18px}
+    button.key.wide{grid-column:span 2}
+
+    .small{font-size:13px}
+    .muted{color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:420px){
+      .current{font-size:22px}
+      button.key{height:58px}
+    }
+
+    /* subtle hover */
+    button.key:hover{filter:brightness(1.05)}
+
+    /* nice focus for accessibility */
+    button.key:focus{box-shadow:0 0 0 4px rgba(124,58,237,0.16)}
+
+    /* animation for logo */
+    .logo svg{transform-origin:center center; animation:spin 6s linear infinite}
+    @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+    /* small helper row */
+    .help{margin-top:12px;color:rgba(230,238,248,0.65);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+    .kbd{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="container" role="application" aria-label="Chiroyli kalkulyator">
+    <header class="calc-top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- simple SVG icon -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="white" opacity="0.12" />
+            <path d="M7 8h10M7 12h10M7 16h6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+          </svg>
+        </div>
+        <div>
+          <div class="title">Chiroyli Kalkulyator</div>
+          <div class="subtitle">oddiy, tez va chiroyli — Jonibek uchun</div>
+        </div>
+      </div>
+      <div class="theme-toggle">
+        <button id="clearBtn" class="key small" title="Tozalash (Esc)">C</button>
+        <button id="toggleTheme" class="key small" title="Tungi / Kunduz">🌙</button>
+      </div>
+    </header>
+
+    <section class="display" aria-live="polite">
+      <div class="history" id="history">&nbsp;</div>
+      <div class="current" id="current">0</div>
+    </section>
+
+    <section class="pad" role="group" aria-label="Kalkulyator tugmalari">
+      <button class="key" data-action="percent">%</button>
+      <button class="key" data-action="neg">+/-</button>
+      <button class="key" data-action="back">⌫</button>
+      <button class="key operator" data-action="/">÷</button>
+
+      <button class="key" data-action="7">7</button>
+      <button class="key" data-action="8">8</button>
+      <button class="key" data-action="9">9</button>
+      <button class="key operator" data-action="*">×</button>
+
+      <button class="key" data-action="4">4</button>
+      <button class="key" data-action="5">5</button>
+      <button class="key" data-action="6">6</button>
+      <button class="key operator" data-action="-">−</button>
+
+      <button class="key" data-action="1">1</button>
+      <button class="key" data-action="2">2</button>
+      <button class="key" data-action="3">3</button>
+      <button class="key operator" data-action="+">+</button>
+
+      <button class="key wide" data-action="0">0</button>
+      <button class="key" data-action=".">.</button>
+      <button class="key equal" data-action="=">=</button>
+    </section>
+
+    <div class="help">
+      <div>Keyboard: 0-9 . + - * / Enter = Backspace Esc</div>
+      <div class="kbd">%  ±  C</div>
+    </div>
+  </div>
+
+  <script>
+    // Simple, robust calculator logic
+    (function(){
+      const currentEl = document.getElementById('current');
+      const historyEl = document.getElementById('history');
+      const keys = document.querySelectorAll('button.key');
+      let expression = '';
+      let lastEval = '';
+
+      function updateDisplay(){
+        currentEl.textContent = expression || '0';
+        historyEl.textContent = lastEval ? lastEval : '\u00A0';
+      }
+
+      function safeEval(expr){
+        // Only allow digits, . and operator characters
+        if(!/^[0-9.+\-*/()%\s]+$/.test(expr)) return 'Error';
+        try{
+          // Replace ÷ and × if present
+          const normalized = expr.replace(/÷/g, '/').replace(/×/g,'*');
+          // eslint-disable-next-line no-eval
+          const result = Function('return ('+normalized+')')();
+          if(result === Infinity || Number.isNaN(result)) return 'Error';
+          // trim unnecessary decimals
+          return (+result.toFixed(12)).toString();
+        }catch(e){
+          return 'Error';
+        }
+      }
+
+      function pressKey(k){
+        if(k === 'C'){ expression = ''; lastEval = ''; updateDisplay(); return }
+        if(k === 'back'){ expression = expression.slice(0,-1); updateDisplay(); return }
+        if(k === '+/-' || k === 'neg'){
+          if(!expression) return;
+          // try to invert last number
+          expression = expression.replace(/(\d+\.?\d*)$/,(m)=> (m.startsWith('-')?m.slice(1):('-'+m)) );
+          updateDisplay(); return;
+        }
+        if(k === '%'){
+          // convert last number to percent
+          expression = expression.replace(/(\d+\.?\d*)$/,(m)=> '('+m+'/100)'); updateDisplay(); return;
+        }
+        if(k === '='){
+          if(!expression) return;
+          const res = safeEval(expression);
+          lastEval = expression + ' = ' + res;
+          expression = res === 'Error' ? '' : res;
+          updateDisplay(); return;
+        }
+        // append numbers or operators
+        if(/^[0-9.]$/.test(k)){
+          // avoid multiple leading zeros
+          if(k === '.' && /\.$/.test(expression)) return;
+          expression += k; updateDisplay(); return;
+        }
+        if(/^[+\-*/()]$/.test(k)){
+          // prevent two operators in a row (allow negative via -)
+          if(/[+\-*/]$/.test(expression) && k !== '-' ){
+            expression = expression.slice(0,-1) + k; updateDisplay(); return;
+          }
+          expression += k; updateDisplay(); return;
+        }
+      }
+
+      // Button clicks
+      keys.forEach(btn=> btn.addEventListener('click', ()=>{
+        const a = btn.dataset.action;
+        // map some labels
+        if(a === 'neg') return pressKey('neg');
+        if(a === 'back') return pressKey('back');
+        if(a === 'percent') return pressKey('%');
+        if(a === 'C') return pressKey('C');
+        pressKey(a === undefined ? btn.textContent.trim() : a);
+      }))
+
+      // special clear button
+      document.getElementById('clearBtn').addEventListener('click', ()=>{ expression = ''; lastEval=''; updateDisplay(); });
+
+      // keyboard support
+      window.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter') { pressKey('='); e.preventDefault(); return }
+        if(e.key === 'Backspace') { pressKey('back'); e.preventDefault(); return }
+        if(e.key === 'Escape') { expression = ''; lastEval=''; updateDisplay(); return }
+        if(e.key === '%') { pressKey('%'); return }
+        if(e.key === '.') { pressKey('.'); return }
+        if(/^[0-9]$/.test(e.key)) { pressKey(e.key); return }
+        if(['+','-','/','*','(',')'].includes(e.key)) { pressKey(e.key); return }
+      })
+
+      // theme toggle (simple bright/dim switch)
+      const toggle = document.getElementById('toggleTheme');
+      let dark = true;
+      toggle.addEventListener('click', ()=>{
+        dark = !dark;
+        if(!dark){
+          document.documentElement.style.setProperty('--bg','#f3f4f6');
+          document.documentElement.style.setProperty('--card','#ffffff');
+          document.documentElement.style.setProperty('--muted','rgba(15,23,42,0.6)');
+          document.documentElement.style.setProperty('--glass','rgba(0,0,0,0.04)');
+          document.documentElement.style.setProperty('--accent-start','#ef4444');
+          document.documentElement.style.setProperty('--accent-end','#f97316');
+          toggle.textContent = '☀️';
+          document.body.style.color = '#0b1220';
+        }else{
+          document.documentElement.style.setProperty('--bg','#0f1724');
+          document.documentElement.style.setProperty('--card','#0b1220');
+          document.documentElement.style.setProperty('--muted','rgba(255,255,255,0.6)');
+          document.documentElement.style.setProperty('--glass','rgba(255,255,255,0.06)');
+          document.documentElement.style.setProperty('--accent-start','#7c3aed');
+          document.documentElement.style.setProperty('--accent-end','#06b6d4');
+          toggle.textContent = '🌙';
+          document.body.style.color = '#e6eef8';
+        }
+      })
+
+      // initialize
+      updateDisplay();
+    })();
+  </script>
+</body>
+</html>
