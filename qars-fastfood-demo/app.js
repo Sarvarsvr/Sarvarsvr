@@ -9,19 +9,35 @@ const button=(action,label,symbol,cl='plain',id='')=>`<button type="button" clas
 function read(key,fallback){try{return JSON.parse(localStorage['qars-'+key])??fallback}catch{return fallback}}
 function save(key,value){try{localStorage['qars-'+key]=JSON.stringify(value)}catch{}}
 let cart=read('cart',{}),liked=read('liked',[]),city=read('city','Toshkent');
-if(!Object.hasOwn(cities,city)) city='Toshkent';
+if(!Object.prototype.hasOwnProperty.call(cities,city)) city='Toshkent';
 let page=0,filter=0,detail=0,qty=1,pickup=false,branch=1,toastTimer;
 function notice(message){
  const el=$('#notice');
  el.innerHTML=icon('check',18)+message; el.classList.add('visible');
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),2200)
 }
+const compact=matchMedia('(max-width: 660px)');
+const visual=$('#visual');
+compact.addEventListener('change',hero);
 function hero(){
  const [id,a,b,label,note]=slides[page],p=items[id];
- $('#visual').innerHTML=`<img src="assets/hero${page}.webp" alt="${p.name}" fetchpriority="high">`;
  $('#copy').innerHTML=`<div class="enter"><div class="eyebrow">${icon('flame',19)}${label}</div>
  <h1><span>${a}</span> <em>${b}</em></h1><p>${p.desc}</p>
  <div class="buy"><strong>${money(p.price)}</strong><button data-do="add" data-id="${id}" class="primary">${icon('shopping-bag')}Savatga qo‘shish</button></div></div>`;
+ // Keep the photo in the text flow on mobile, including in browsers that recolor backgrounds.
+ if(compact.matches) $('#copy h1').after(visual);
+ else $('.stage').prepend(visual);
+ const photoEl=new Image();
+ photoEl.alt=p.name;
+ photoEl.setAttribute('fetchpriority','high');
+ const full=`assets/hero${page}.webp`,small=`assets/mobile${page}.jpg`;
+ const alternatives=[compact.matches?full:small,`assets/p${id}.webp`];
+ photoEl.onerror=()=>{
+  if(alternatives.length) photoEl.src=alternatives.shift();
+  else {visual.innerHTML='<span role="status">Rasm yuklanmadi</span><button class="round" data-do="slide" data-id="'+page+'" aria-label="Qayta yuklash">↻</button>'}
+ };
+ photoEl.src=compact.matches?small:full;
+ visual.replaceChildren(photoEl);
  $('#note').innerHTML=`<div class="enter">${note}<svg viewBox="0 0 100 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M87 4Q97 57 10 57M28 42L7 57 33 67"/></svg></div>`;
  $('#num').textContent='0'+(page+1);
  $('#track').innerHTML=slides.map((s,i)=>`<button aria-label="${items[s[0]].name}" aria-pressed="${page===i}" data-do="slide" data-id="${i}"></button>`).join('')

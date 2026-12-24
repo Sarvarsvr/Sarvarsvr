@@ -1,6 +1,6 @@
 # QARS · SARVEX Digital Studio
 
-[Saytni sinab ko‘rish](https://qars-sarvex.adroitfeast8192.chatgpt.site)
+[Saytni sinab ko‘rish](https://sarvarsvr.github.io/Sarvarsvr/qars-fastfood-demo/)
 
 O‘zbek tilidagi fast food menyusi. 9 toifaga ajratilgan 27 xil taom va ichimlikni nomi yoki tarkibi bo‘yicha topish, sevimlilarga qo‘shish va savatga yig‘ish mumkin. Savatda yetkazib berish va olib ketish narxlari hisoblanadi.
 
