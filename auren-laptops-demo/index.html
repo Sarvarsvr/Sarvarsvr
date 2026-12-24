@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only dark">
+<meta name="theme-color" content="#070707">
+<title>AUREN — namunaviy noutbuk do‘koni | SARVEX Digital Studio</title>
+<link rel="canonical" href="https://sarvarsvr.github.io/Sarvarsvr/auren-laptops-demo/">
+<meta property="og:title" content="AUREN — noutbuklar uchun 3D internet-do‘kon">
+<meta property="og:site_name" content="SARVEX Digital Studio">
+<meta property="og:description" content="Noutbukni 3D ko‘rinishda aylantiring, modellarni solishtiring va xaridni bepul sinab ko‘ring. Haqiqiy buyurtma yuborilmaydi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sarvarsvr.github.io/Sarvarsvr/auren-laptops-demo/">
+<meta property="og:image" content="https://sarvarsvr.github.io/Sarvarsvr/auren-laptops-demo/preview.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="925">
+<meta name="description" content="AUREN Pro, Air, Studio va Core noutbuklarini kashf eting. Modellarni solishtiring va o‘zingizga mosini tanlang. Namunaviy do‘kon.">
+<link rel="icon" href="assets/a.svg">
+<link rel="preload" as="image" href="assets/scene0.webp">
+<link rel="stylesheet" href="design.css">
+<script defer src="icons.js"></script>
+<script defer src="shop.js"></script>
+<script defer src="laptop.js"></script>
+</head>
+<body id="home">
+<a class="skip" href="#catalog">Katalogga o‘tish</a>
+<header><div class="wrap bar">
+ <a href="#home" class="brand" aria-label="AUREN bosh sahifa"><img src="assets/a.svg" alt="">AUREN</a>
+ <nav aria-label="Bosh menyu"><a href="#home" class="active">Bosh sahifa</a><a href="#catalog">Noutbuklar</a><a href="#services">Xizmatlar</a><a href="#about">Biz haqimizda</a></nav>
+ <div class="tools">
+  <button data-a="search" aria-label="Qidirish"><i data-i="search"></i></button>
+  <button data-a="compare" aria-label="Solishtirish"><i data-i="scale"></i><span id="nc" hidden></span></button>
+  <button data-a="cart" aria-label="Savat"><i data-i="shopping-bag"></i><span id="nb" hidden></span></button>
+  <button class="burger" data-a="nav" aria-label="Menyu"><i data-i="menu"></i></button>
+ </div>
+</div></header>
+<main>
+ <section id="hero" aria-label="Tanlangan noutbuklar">
+  <div id="landscape"><img src="assets/scene0.webp" alt="AUREN Pro 16" fetchpriority="high"></div>
+  <div class="wrap scene">
+   <div id="headline" aria-live="polite"></div>
+   <div class="control">
+    <div class="meter"><b id="number">01</b><div id="timeline"></div><span>03</span></div>
+    <a class="scroll" href="#services"><i data-i="mouse"></i>Pastga suring</a>
+    <div class="arrows"><button class="round" data-a="prev" aria-label="Oldingi model"><i data-i="arrow-left"></i></button><button class="round" data-a="next" aria-label="Keyingi model"><i data-i="arrow-right"></i></button></div>
+   </div>
+  </div>
+ </section>
+ <section id="services" aria-label="Xizmatlar katalogi"><div class="wrap" id="serviceList"></div></section>
+ <section class="wrap collection" id="catalog">
+  <div class="row sectionhead"><div><p class="tag">Kolleksiya</p><h2>Noutbuklar</h2></div>
+   <div class="filter" role="group" aria-label="Ekran o‘lchami"><button data-a="filter" data-id="0" aria-pressed="true">Barchasi</button><button data-a="filter" data-id="14">14 dyuym</button><button data-a="filter" data-id="16">16 dyuym</button></div>
+  </div>
+  <div id="products"></div>
+  <button data-a="compare" id="compareLink" class="outline"><i data-i="scale"></i>Modellarni solishtirish</button>
+ </section>
+ <section id="discover">
+  <div class="sticky"><div class="wrap showcase">
+   <div><div class="tag">AUREN Pro 16</div><h2>Har bir detal <br>muhim.</h2>
+    <div class="keys"><div><strong>16″ OLED</strong><span>3.2K · 120 Hz</span></div><div><strong>1,79 kg</strong><span>Alyuminiy korpus</span></div></div>
+    <button class="gold" data-a="model" data-id="0">Batafsil <i data-i="arrow-right"></i></button>
+   </div>
+   <div id="viewer"><img id="still" src="assets/model0.webp" alt="AUREN Pro 16 noutbuki"><canvas id="laptop" aria-label="AUREN Pro 16 uch o‘lchamli modeli"></canvas>
+    <div class="rotate" hidden><i data-i="rotate-3d"></i><label for="angle">3D ko‘rinish</label><input type="range" id="angle" aria-label="Noutbukni aylantirish" min="-180" max="180" value="0"></div>
+   </div>
+  </div></div>
+ </section>
+ <section id="about" class="wrap">
+  <div class="tag">Biz haqimizda</div><h2>Faqat noutbuklar.<br><em>Har bir ish uchun.</em></h2>
+  <p>AUREN noutbuklarida dizayn va unumdorlikni birlashtiramiz. Safar uchun yengil Air, kundalik yumushlar uchun Core, murakkab loyihalar uchun esa Pro va Studio seriyalarini yaratdik.</p>
+  <button class="watch" data-a="film"><i data-i="play"></i>Filmni ko‘rish</button>
+ </section>
+</main>
+<footer><div class="wrap row"><a href="#home" class="brand"><img src="assets/a.svg" alt="">AUREN</a><p>© AUREN · SARVEX Digital Studio namunaviy loyihasi.<br>Mahsulotlar, narxlar va xizmatlar namuna uchun berilgan.</p><a href="#home">Yuqoriga ↑</a></div></footer>
+<dialog id="modal" aria-labelledby="title"><div id="panel"></div></dialog>
+<div id="toast" role="status"></div>
+<dialog id="cinema" aria-label="AUREN taqdimoti"><video muted playsinline preload="auto" src="assets/auren.mp4"></video>
+ <button data-a="skip">O‘tkazib yuborish <i data-i="arrow-right"></i></button></dialog>
+</body>
+</html>
