@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QARS — Burgerlar, lavash va pitsa</title>
+<meta name="description" content="QARS menyusi. Burger, lavash, pitsa, kombo va boshqa taomlarni tanlang. SARVEX Digital Studio tayyorlagan namuna do‘kon.">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/qars.svg">
+<link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero0.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="icons.js"></script>
+<script defer src="menu.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#menyu">Menyuga o‘tish</a>
+<header>
+ <div class="wrap bar">
+  <a href="#top" class="logo" aria-label="QARS bosh sahifa"><img src="assets/qars.svg" alt="">QARS</a>
+  <nav aria-label="Asosiy"><a href="#menyu" data-do="menu">Menyu</a><button data-do="promo">Aksiyalar</button><button data-do="branches">Filiallar</button><button data-do="about">Biz haqimizda</button></nav>
+  <div class="actions">
+   <button class="city" data-do="city"><i data-icon="map-pin"></i><span id="cityname">Toshkent</span><i data-icon="chevron-down"></i></button>
+   <button class="plain find" aria-label="Qidirish" data-do="search"><i data-icon="search"></i></button>
+   <button class="plain likes" aria-label="Sevimlilar" data-do="liked"><i data-icon="heart"></i></button>
+   <button class="primary cart" data-do="cart" aria-label="Savat"><i data-icon="shopping-bag"></i><span>Savat</span><b id="count">0</b></button>
+   <button class="plain hamb" aria-label="Bo‘limlar" data-do="nav"><i data-icon="menu"></i></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="hero" aria-label="Tavsiya etamiz" aria-roledescription="Slaydlar">
+  <div class="stage"><div id="visual"></div><div id="sparks"></div></div>
+  <div class="wrap feature">
+   <div id="copy" aria-live="polite"></div>
+   <div id="note" aria-hidden="true"></div>
+   <div class="slides">
+    <button class="round" data-do="prev" aria-label="Avvalgi taom"><i data-icon="arrow-left"></i></button>
+    <button class="round" data-do="next" aria-label="Keyingi taom"><i data-icon="arrow-right"></i></button>
+    <span id="num">01</span><div id="track"></div><span>03</span>
+   </div>
+  </div>
+ </section>
+ <section id="menyu" aria-label="Taomlar menyusi" class="wrap">
+  <div id="filters">
+   <button class="scroll left" aria-label="Oldingi toifalar" data-do="left" hidden><i data-icon="chevron-left"></i></button>
+   <div id="cats" role="group" aria-label="Toifalar"></div>
+   <button class="scroll right" aria-label="Keyingi toifalar" data-do="right" hidden><i data-icon="chevron-right"></i></button>
+  </div>
+  <div id="searchbox" hidden><i data-icon="search"></i><input id="query" type="search" autocomplete="off" placeholder="Taom nomi yoki tarkibini yozing" aria-label="Taom nomi yoki tarkibi"><button data-do="clear" class="plain" aria-label="Qidiruvni yopish"><i data-icon="x"></i></button></div>
+  <div id="results" aria-live="polite"></div>
+  <div id="grid"></div>
+ </section>
+</main>
+<footer><div class="wrap"><a href="#top" class="logo"><img src="assets/qars.svg" alt="">QARS</a><p>SARVEX Digital Studio • Namuna do‘kon<br>Haqiqiy buyurtma va to‘lovlar qabul qilinmaydi.</p><button class="round" data-do="up" aria-label="Yuqoriga"><i data-icon="arrow-up"></i></button></div></footer>
+<dialog aria-labelledby="title"><div id="panel"></div></dialog>
+<div id="notice" role="status"></div>
+<noscript>Sayt ishlashi uchun brauzerda JavaScript’ni yoqing.</noscript>
+</body>
+</html>
